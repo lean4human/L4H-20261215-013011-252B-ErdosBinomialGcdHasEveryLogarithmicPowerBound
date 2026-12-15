@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013011-252B-ErdosBinomialGcdHasEveryLogarithmicPowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1af7171f8e4288f5ad3c43fedc3f2691b47ab2e4c98fb0ec68b29df62862cb04",
+      "source": {
+        "revision": "71bbb62a550c56c897dd97fc019b72bc2a37382d",
+        "path": "README.md",
+        "sha256": "0d34ace5f2617bb9669585584bc17b0414cd08b6a8292142543f5e8525fdc328",
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 99, the final two sentences after equation (9). Definition on printed p. 98 before equation (6). 印本第 99 页式（9）之后的末两句。定义见第 98 页式（6）之前。",
+        "prior_credit": "Erdős and Szekeres posed the all-exponent question and gave the preceding one-logarithm asymptotic bound. Erdős 与 Szekeres 提出任意指数的猜测，并给出此前的一阶对数渐近上界。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For a composite integer $n$, let $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$.\n\nIs it true that for every real $\\alpha>0$ there is an integer $n_0\\ge 0$ such that every composite integer $n>n_0$ satisfies\n$$f(n)<\\frac{n}{(\\log n)^\\alpha}\\,?$$",
+          "title": "An eventual upper bound for minimum binomial gcds for every logarithmic power (Erdős Problem 700)",
+          "value": "Records the proposed eventual strict bound uniformly over composite integers for each positive exponent."
+        },
+        "zh": {
+          "statement": "对合数 $n$，令 $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$。\n\n是否对每个实数 $\\alpha>0$，都存在一个非负整数 $n_0$，使得每个大于 $n_0$ 的合数 $n$ 都满足\n$$f(n)<\\frac{n}{(\\log n)^\\alpha}\\,?$$",
+          "title": "任意对数幂下与同行二项式系数的最小公因数上界（Erdős 第 700 题）",
+          "value": "保留原刊对每个正指数的严格最终上界，覆盖超过该指数对应门槛的所有合数。"
+        }
+      }
+    }
+  }
 }
