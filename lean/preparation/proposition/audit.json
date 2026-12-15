@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=0、1 被排除，偶数的中点纳入，奇数行的上端为其整数商。n=4 时只含 k=2。",
+      "clause": "minimum-binomial-gcd",
+      "conclusion": "f(n) 等于整个有限集合的最小公因数值，集合的每个元素都由某个合法下标产生。",
+      "definitions": "Nat.choose 给出同行二项式系数，Nat.gcd 取其与 n 的最大公因数，sInf 取这些公因数值的自然数最小值。",
+      "dependencies": "使用 Mathlib 中自然数除法、Nat.choose、Nat.gcd 与自然数的 sInf。固定 Formal Conjectures 第 46–49 行同式定义提供交叉核对。",
+      "hypotheses": "自然数 k 满足 1<k 和 k≤n/2。自然数除法实现向下取整，等价于原刊的整数下标范围。",
+      "nonvacuity": "合数 n≥4，总有下标 k=2。值集在自然数中非空，因此下确界本身由某个合法下标实现。",
+      "quantifiers": "每个合数行 n 各自对所有满足非平凡下标范围的整数 k 取最小值。",
+      "scope_and_credit": "原定义由 Erdős 与 Szekeres 给在印本第 98 页式（6）前。手稿第 5、34 行与 Target.lean 第 4–5 行对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除自然数零、一和所有素数。最低合数 n=4 仍在定义域内，且在 n₀<4 时受约束。",
+      "clause": "composite-domain",
+      "conclusion": "冻结目标要求所有门槛以上的合数满足上界，奇偶两类及含重素因子的合数都在范围内。",
+      "definitions": "原文中的合数是大于一且非素的整数。自然数编码使用 ¬ n.Prime 与 1<n 的合取语义。",
+      "dependencies": "用 Mathlib 的 Nat.Prime 和自然数序表达合数条件，题面没有使用额外的素因子分解条件。",
+      "hypotheses": "n>1 和 n 非素都须成立，并同 n>n₀ 一起进入上界的前提。合数包括指数至少为 2 的素数幂。",
+      "nonvacuity": "大于任何门槛的合数可由充足大的偶数构造，且每个这样的 n 都有合法的二项式下标。",
+      "quantifiers": "对给定指数和门槛后的每个自然数逐一施加两个合数条件。两个蕴含前提共同限制 n。",
+      "scope_and_credit": "印本第 99 页末句用 every composite n。手稿第 16、41 行的合数解释对应 Target.lean 第 7 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=0 和负指数不在命题内，任意小的正实指数和非整数指数仍在范围内。n=n₀ 排除在最终上界之外。",
+      "clause": "exponent-and-threshold",
+      "conclusion": "一旦为所选指数固定门槛，所有更大的合数都必须服从后续严格上界。",
+      "definitions": "n₀ 仅充当最终成立的边界。自然数门槛允许零，并可替换任何原门槛为不小于它的自然数。",
+      "dependencies": "使用实数序表达指数正性，用自然数序表达门槛。从源文的 n₀(α) 到自然数门槛只需向上取整。",
+      "hypotheses": "正性约束作用在实指数 α 上。n₀<n 严格限制 n，合数条件由同一个 n 满足。",
+      "nonvacuity": "实指数有 α=1 等实际取值。对任意 n₀，门槛之后仍有无穷多个合数可检验。",
+      "quantifiers": "先任取实数 α>0，再存在可依赖 α 的 n₀，最后全称覆盖每个越过该门槛的合数 n。",
+      "scope_and_credit": "印本第 99 页式（9）后的论文末句给出完整量词顺序。手稿第 7、36 行与 Target.lean 第 6–7 行对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "边界等号是一个失败实例。单个有限小 n 的失败可移到门槛前，才与全体大 n 的量词相容。",
+      "clause": "strict-log-power-bound",
+      "conclusion": "严格要求 f(n)<n/(log n)^α。系数固定为一，等号在所要求的不等式中被排除。",
+      "definitions": "Real.log 表示自然对数。Real.rpow 以它为底、以 α 为指数。分子 n 和左端 f(n) 都转换为实数。",
+      "dependencies": "使用 Mathlib 中 Nat 到 Real 的强制转换、Real.log、Real.rpow 和实数除法及严格序。比较发生在实数上。",
+      "hypotheses": "n 为合数，故 n≥4、log n>0，取实数幂及除法时分母为正。冻结目标还保持 α>0 与 n>n₀。",
+      "nonvacuity": "阈值之后始终有合数，实数分母为正。否证需要同一指数下超过每个阈值的反例，而非有限个失败实例。",
+      "quantifiers": "每个正实 α 都有自己的门槛。严格的不等式对该门槛后的所有合数同时成立。",
+      "scope_and_credit": "Erdős 与 Szekeres 在印本第 99 页式（9）后末句提出该严格界。手稿第 8、37 行与 Target.lean 第 8 行对应。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "452ecad06b0e64114186cb73451529c45a0d72867df0508322172818bc4c34b2",
+  "repository": "lean4human/L4H-20261215-013011-252B-ErdosBinomialGcdHasEveryLogarithmicPowerBound",
+  "reviewer_operation": "site-review-AqiboQImE-K37AgBD_tFz5vwfXA1uYYLKzJvG8bKRkY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErSz78 第 98 页式（6）前的 f 定义与第 99 页式（9）后的论文末句共同确定完整目标。原文与冻结目标之间可用同一组 α、n、k 和 gcd 值双向对应，原门槛若允许实数则向上取整，任何自然数门槛也可用于原文。证明此闭命题即回答原问为是。否证给出某个 α>0，使得任意门槛后都有合数满足 f(n)≥n/(log n)^α，即回答为否。索引第三项逐指数大 O 在全体 α 的层面等价。正向用门槛以下的有限合数补齐常数。反向对给定 α 使用 A=α+1 对应的常数 C，再取 log n>C。如此得到严格系数一。式（9）只给一阶对数的渐近上界。另题式（8）的固定 Palomar 解答及七起素数连乘的例证均不能作为本命题的书面或形式化解答。",
+  "source_digest": "7f0fe6bb065888edc4eea65b27aae33925b0a5063a374e80fee88338e4328adf",
+  "target_id": "proposition"
+}
