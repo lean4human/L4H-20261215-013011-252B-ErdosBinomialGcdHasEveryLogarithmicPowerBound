@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1af7171f8e4288f5ad3c43fedc3f2691b47ab2e4c98fb0ec68b29df62862cb04",
-      "source": {
-        "revision": "b5ae51ef783095f7485ff4a2ce517a31952b0461",
-        "path": "README.md",
-        "sha256": "7f0fe6bb065888edc4eea65b27aae33925b0a5063a374e80fee88338e4328adf",
-        "authors": [
-          "Paul Erdős",
-          "George Szekeres"
-        ],
-        "locator": "Printed p. 99, the final two sentences after equation (9). Definition on printed p. 98 before equation (6). 印本第 99 页式（9）之后的末两句。定义见第 98 页式（6）之前。",
-        "prior_credit": "Erdős and Szekeres posed the all-exponent question and gave the preceding one-logarithm asymptotic bound. Erdős 与 Szekeres 提出任意指数的猜测，并给出此前的一阶对数渐近上界。"
-      },
       "reading": {
         "en": {
           "statement": "For a composite integer $n$, let $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$.\n\nIs it true that for every real $\\alpha>0$ there is an integer $n_0\\ge 0$ such that every composite integer $n>n_0$ satisfies\n$$f(n)<\\frac{n}{(\\log n)^\\alpha}\\,?$$",
@@ -36,7 +23,44 @@
           "title": "任意对数幂下与同行二项式系数的最小公因数上界（Erdős 第 700 题）",
           "value": "保留原刊对每个正指数的严格最终上界，覆盖超过该指数对应门槛的所有合数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0、1 被 n>1 排除，n=2、3 及其他素数被非素条件排除。n=4 时唯一见证 k=2，f(4)=2。n=n₀ 不受结论约束，奇数行上端向下取整。",
+        "correspondence": {
+          "conclusion": "手稿第 8、37 行与 Target.lean 第 8 行。比较发生在实数中，分母为自然对数的正实指数幂，固定系数一并保留严格小于。",
+          "correspondence": "由原文取整数下标、将门槛向上取整至自然数，得到冻结目标。反向展开 f 并用同一门槛，即为原文。索引的逐指数大 O 取 A=α+1 可吸收常数并恢复严格小于。",
+          "definitions": "手稿第 5、16、34、41 行与 Target.lean 第 4–5 行。对合数，有限非空的自然数集合以 sInf 取最小值。下标从 2 至 ⌊n/2⌋，取 Nat.gcd n (n.choose k)。",
+          "hypotheses": "手稿第 7、16、36、41 行与 Target.lean 第 6–7 行。任意实 α>0 先于阈值 n₀，后量化合数 n>n₀。合数编码为自然数 n>1 且非素。",
+          "reviewer": "site-review-AqiboQImE-K37AgBD_tFz5vwfXA1uYYLKzJvG8bKRkY",
+          "scope": "范围是原刊式（9）后的完整猜想。式（8）的严格平方根无穷性、式（7）等号刻画及 k≥7 素数连乘的严格性均属于相邻问题。",
+          "source_statement": "ErSz78 印本第 98 页（PDF 第 2 页）式（6）前定义 f。印本第 99 页（PDF 第 3 页）式（9）后论文末句提出逐正指数的严格最终上界。"
+        },
+        "dependencies": "按冻结源中的 Mathlib 接口静态核对 Nat.choose、Nat.gcd、自然数 sInf、Real.log 与 Real.rpow。Palomar 固定解答提供式（8）的独立依据。题仓编译和 CI 不在本次来源审核内。",
+        "domains": "α 属于实数，n₀、n、k 及公因数取自然数。原文的合整数和下标范围本来都只含正整数，转为自然数不改变任何实例。",
+        "evidence": {
+          "audit_sha256": "73174b4ce69c24073211c44f5c1af441e257f4c7540e23338ad3db6fdf8026d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "452ecad06b0e64114186cb73451529c45a0d72867df0508322172818bc4c34b2"
+        },
+        "nonvacuity": "每个合数均至少为 4，k=2 始终可选且 log n>0。合数无上界，所以任何固定有限门槛之后都有需要满足不等式的取值。",
+        "preparer": "site-publication-b5ae51ef783095f7485ff4a2ce517a31952b0461",
+        "reviewer": "site-review-AqiboQImE-K37AgBD_tFz5vwfXA1uYYLKzJvG8bKRkY",
+        "source_sha256": "7f0fe6bb065888edc4eea65b27aae33925b0a5063a374e80fee88338e4328adf",
+        "target_digest": "1af7171f8e4288f5ad3c43fedc3f2691b47ab2e4c98fb0ec68b29df62862cb04"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 99, the final two sentences after equation (9). Definition on printed p. 98 before equation (6). 印本第 99 页式（9）之后的末两句。定义见第 98 页式（6）之前。",
+        "path": "README.md",
+        "prior_credit": "Erdős and Szekeres posed the all-exponent question and gave the preceding one-logarithm asymptotic bound. Erdős 与 Szekeres 提出任意指数的猜测，并给出此前的一阶对数渐近上界。",
+        "revision": "b5ae51ef783095f7485ff4a2ce517a31952b0461",
+        "sha256": "7f0fe6bb065888edc4eea65b27aae33925b0a5063a374e80fee88338e4328adf"
+      },
+      "state": "ready",
+      "target_digest": "1af7171f8e4288f5ad3c43fedc3f2691b47ab2e4c98fb0ec68b29df62862cb04"
     }
   }
 }
