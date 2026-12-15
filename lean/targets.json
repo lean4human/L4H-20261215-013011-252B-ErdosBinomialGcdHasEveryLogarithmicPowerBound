@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "1af7171f8e4288f5ad3c43fedc3f2691b47ab2e4c98fb0ec68b29df62862cb04",
       "source": {
-        "revision": "71bbb62a550c56c897dd97fc019b72bc2a37382d",
+        "revision": "b5ae51ef783095f7485ff4a2ce517a31952b0461",
         "path": "README.md",
-        "sha256": "0d34ace5f2617bb9669585584bc17b0414cd08b6a8292142543f5e8525fdc328",
+        "sha256": "7f0fe6bb065888edc4eea65b27aae33925b0a5063a374e80fee88338e4328adf",
         "authors": [
           "Paul Erdős",
           "George Szekeres"
